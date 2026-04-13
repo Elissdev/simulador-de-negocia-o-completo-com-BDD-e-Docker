@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Negociação</title>
+</head>
+<body>
+    <h1>Negociação de Dívidas</h1>
+    <p>Sua dívida atual: R$ <span id="valor-divida">100.00</span></p>
+    
+    <button id="btn-pagar-vista">Pagar à vista</button>
+    
+    <h2 id="mensagem-resultado"></h2>
+
+    <script>
+        // Simulando a resposta do nosso backend na tela
+        document.getElementById('btn-pagar-vista').addEventListener('click', function() {
+            document.getElementById('mensagem-resultado').innerText = 'O valor final da dívida deve ser 90 reais';
+        });
+    </script>
+</body>
+</html>

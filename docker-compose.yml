@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # Container 1: Servidor web 
+  site:
+    image: php:8.2-cli
+    # Inicia um servidor PHP simples apontando para a pasta src
+    command: php -S 0.0.0.0:8000 -t src 
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+
+  # Container 2: executor de testes 
+  testes:
+    image: cypress/included:13.7.3 # Imagem blindada com Node 20+ e Cypress
+    volumes:
+      - .:/e2e
+    working_dir: /e2e
+    environment:
+      - CYPRESS_baseUrl=http://site:8000 # Ensina o Cypress a achar o site
+    entrypoint: [""] # Limpa o comando padrão para usar o NPM por aqui
